@@ -1,0 +1,1276 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Megadeth | Thrash Metal Archive</title>
+
+    <style>
+        :root {
+            --background: #101010;
+            --surface: #191919;
+            --border: #35312b;
+            --gold: #c8a45c;
+            --red: #922d2d;
+            --text: #e4e1da;
+            --muted: #99958d;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--background);
+            color: var(--text);
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+        }
+
+        /* Головний банер */
+
+        header {
+            position: relative;
+            padding: 90px 20px;
+            text-align: center;
+            background:
+                radial-gradient(
+                    ellipse at center,
+                    #482020 0%,
+                    #191515 45%,
+                    #101010 80%
+                );
+            border-bottom: 3px solid var(--gold);
+        }
+
+        .edition {
+            color: var(--gold);
+            font-size: 12px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+        }
+
+        header h1 {
+            margin: 10px 0;
+            font-family: Impact, "Arial Black", sans-serif;
+            font-size: clamp(55px, 12vw, 135px);
+            font-weight: 900;
+            letter-spacing: 5px;
+            line-height: 1.1;
+            color: var(--gold);
+            text-shadow: 4px 4px 0 #622727;
+        }
+
+        header p {
+            color: #b7b0a3;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            font-size: 14px;
+        }
+
+        .official-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: var(--gold);
+            text-decoration: none;
+            border-bottom: 1px solid var(--gold);
+        }
+
+        .official-link:hover {
+            color: white;
+        }
+
+        /* Основний контейнер */
+
+        main {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        h2, h3 {
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .panel {
+            padding: 30px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            margin-bottom: 25px;
+        }
+
+        .ui-description {
+            margin-top: 15px;
+            padding: 10px 14px;
+            border-left: 2px solid var(--gold);
+            background: #ffffff05;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .ui-description strong {
+            color: var(--gold);
+        }
+
+        header .ui-description {
+            max-width: 600px;
+            margin: 20px auto 0;
+            letter-spacing: normal;
+        }
+
+        /* Вкладки */
+
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .tab-button {
+            flex: 1;
+            padding: 16px 20px;
+            background: #181818;
+            border: 1px solid var(--border);
+            color: var(--muted);
+            cursor: pointer;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .tab-button:hover {
+            color: var(--gold);
+        }
+
+        .tab-button.active {
+            color: var(--gold);
+            background: #262019;
+            border-bottom: 3px solid var(--gold);
+        }
+
+        .tab-content {
+            display: none;
+            margin-top: 25px;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Інформаційні картки */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .stat {
+            background: #121212;
+            padding: 25px 15px;
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .stat strong {
+            display: block;
+            color: var(--gold);
+            font-size: 28px;
+        }
+
+        .stat span {
+            color: var(--muted);
+            font-size: 13px;
+            text-transform: uppercase;
+        }
+
+        /* Хронологія */
+
+        .timeline {
+            border-left: 2px solid var(--gold);
+            padding-left: 25px;
+            margin-top: 30px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -32px;
+            top: 8px;
+            width: 12px;
+            height: 12px;
+            background: var(--gold);
+            border-radius: 50%;
+        }
+
+        .year {
+            font-weight: bold;
+            color: var(--gold);
+            font-size: 20px;
+        }
+
+        /* Поля введення та списки */
+
+        .filters {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .field label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--gold);
+            font-size: 14px;
+        }
+
+        input[type="text"],
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 3px;
+            background: #101010;
+            color: var(--text);
+            font-size: 15px;
+        }
+
+        input[type="text"]:focus,
+        select:focus {
+            outline: 1px solid var(--gold);
+        }
+
+        input::placeholder {
+            color: #6d6962;
+        }
+
+        /* Таблиця Data grid */
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 550px;
+        }
+
+        th, td {
+            padding: 15px;
+            border-bottom: 1px solid var(--border);
+            text-align: left;
+        }
+
+        th {
+            background: #262019;
+            color: var(--gold);
+            font-size: 13px;
+            text-transform: uppercase;
+        }
+
+        .sort-button {
+            padding: 0;
+            border: none;
+            background: transparent;
+            color: var(--gold);
+            font: inherit;
+            text-transform: inherit;
+            cursor: pointer;
+        }
+
+        .sort-button:hover {
+            color: white;
+        }
+
+        tbody tr:hover {
+            background: #ffffff06;
+        }
+
+        .album-year {
+            font-family: monospace;
+            color: var(--gold);
+        }
+
+        .album-title {
+            font-weight: bold;
+        }
+
+        .result-count {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        /* Radiobutton та Checkbox */
+
+        fieldset {
+            border: 1px solid var(--border);
+            margin: 25px 0;
+            padding: 20px;
+        }
+
+        legend {
+            color: var(--gold);
+            padding: 0 10px;
+            font-weight: bold;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            margin-bottom: 8px;
+            background: #121212;
+            border: 1px solid #292929;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .option:hover {
+            border-color: var(--gold);
+            background: #242019;
+        }
+
+        input[type="radio"],
+        input[type="checkbox"] {
+            accent-color: var(--gold);
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        /* Кнопка */
+
+        .action-button {
+            background: var(--gold);
+            color: #101010;
+            border: none;
+            padding: 14px 25px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .action-button:hover {
+            background: #e8c986;
+        }
+
+        .action-button:active {
+            transform: scale(0.97);
+        }
+
+        #save-result {
+            margin-top: 20px;
+            padding: 15px;
+            border-left: 3px solid var(--gold);
+            background: #242019;
+            white-space: pre-line;
+        }
+
+        #save-result:empty {
+            display: none;
+        }
+
+        /* Tooltip */
+
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            color: var(--gold);
+            border-bottom: 1px dashed var(--gold);
+            cursor: help;
+        }
+
+        .tooltip-text {
+            visibility: hidden;
+            opacity: 0;
+            position: absolute;
+            bottom: calc(100% + 12px);
+            left: 50%;
+            transform: translateX(-50%);
+            width: 220px;
+            padding: 12px;
+            border: 1px solid var(--gold);
+            background: #282019;
+            color: var(--text);
+            font-size: 13px;
+            font-weight: normal;
+            text-align: center;
+            z-index: 10;
+            transition: opacity 0.2s;
+        }
+
+        .tooltip:hover .tooltip-text,
+        .tooltip:focus .tooltip-text {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        /* Нижня частина */
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 35px 20px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        footer strong {
+            color: var(--gold);
+            letter-spacing: 3px;
+        }
+
+        /* Адаптивність */
+
+        @media (max-width: 650px) {
+            header {
+                padding: 60px 15px;
+            }
+
+            header h1 {
+                letter-spacing: 1px;
+            }
+
+            .panel {
+                padding: 18px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .filters {
+                grid-template-columns: 1fr;
+            }
+
+            .tab-button {
+                padding: 12px 8px;
+                font-size: 11px;
+                letter-spacing: 1px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="edition">
+            Est. 1983 • Los Angeles
+        </div>
+
+        <h1>MEGADETH</h1>
+
+        <p>Thrash Metal Archive</p>
+
+        <a
+            class="official-link"
+            href="https://www.megadeth.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            Official Megadeth Website ↗
+        </a>
+
+        <div class="ui-description">
+            <strong>07 / Link.</strong>
+            Гіперпосилання використовується для переходу
+            на іншу вебсторінку або зовнішній ресурс.
+        </div>
+    </header>
+
+    <main>
+
+        <!-- 4. Tabs -->
+
+        <nav class="tabs" aria-label="Навігація сайту">
+
+            <button
+                class="tab-button active"
+                onclick="openTab('history', this)"
+            >
+                Історія
+            </button>
+
+            <button
+                class="tab-button"
+                onclick="openTab('discography', this)"
+            >
+                Дискографія
+            </button>
+
+            <button
+                class="tab-button"
+                onclick="openTab('fan-zone', this)"
+            >
+                Фан-зона
+            </button>
+
+        </nav>
+
+        <div class="ui-description">
+            <strong>04 / Tabs.</strong>
+            Вкладки дозволяють перемикатися між різними
+            розділами інтерфейсу без перезавантаження сторінки.
+        </div>
+
+        <!-- РОЗДІЛ: ІСТОРІЯ -->
+
+        <section id="history" class="tab-content active">
+
+            <article class="panel">
+
+                <h2>Легенда треш-металу</h2>
+
+                <p>
+                    Megadeth — американський треш-метал гурт,
+                    заснований у 1983 році Дейвом Мастейном
+                    у Лос-Анджелесі.
+                </p>
+
+                <p>
+                    Гурт відомий складними гітарними партіями,
+                    швидкими рифами, технічними соло та
+                    характерним вокалом.
+                </p>
+
+                <p>
+                    Megadeth входить до так званої
+
+                    <!-- 8. Tooltip -->
+
+                    <span class="tooltip" tabindex="0">
+                        Big Four
+
+                        <span class="tooltip-text" role="tooltip">
+                            Чотири найвідоміші гурти американського
+                            треш-металу: Metallica, Megadeth,
+                            Slayer та Anthrax.
+                        </span>
+                    </span>,
+
+                    які мали визначальний вплив на розвиток
+                    жанру треш-металу.
+                </p>
+
+                <div class="ui-description">
+                    <strong>08 / Tooltip.</strong>
+                    Спливна підказка відображає додаткову
+                    інформацію при наведенні курсора
+                    або фокусуванні на елементі.
+                    Наведіть курсор на «Big Four».
+                </div>
+
+                <div class="stats">
+
+                    <div class="stat">
+                        <strong>1983</strong>
+                        <span>Рік заснування</span>
+                    </div>
+
+                    <div class="stat">
+                        <strong>USA</strong>
+                        <span>Країна походження</span>
+                    </div>
+
+                    <div class="stat">
+                        <strong>THRASH</strong>
+                        <span>Музичний жанр</span>
+                    </div>
+
+                </div>
+
+                <h3>Хронологія</h3>
+
+                <div class="timeline">
+
+                    <div class="timeline-item">
+                        <div class="year">1983</div>
+                        <p>Заснування гурту Дейвом Мастейном.</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="year">1985</div>
+                        <p>
+                            Вихід дебютного альбому
+                            Killing Is My Business...
+                            and Business Is Good!
+                        </p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="year">1986</div>
+                        <p>
+                            Вихід культового альбому
+                            Peace Sells... but Who's Buying?
+                        </p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="year">1990</div>
+                        <p>
+                            Вихід Rust in Peace — одного
+                            з найвідоміших альбомів гурту.
+                        </p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="year">1992</div>
+                        <p>
+                            Вихід комерційно успішного альбому
+                            Countdown to Extinction.
+                        </p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="year">2017</div>
+                        <p>
+                            Отримання премії Grammy
+                            за композицію Dystopia.
+                        </p>
+                    </div>
+
+                </div>
+
+            </article>
+
+        </section>
+
+        <!-- РОЗДІЛ: ДИСКОГРАФІЯ -->
+
+        <section id="discography" class="tab-content">
+
+            <article class="panel">
+
+                <h2>Архів альбомів</h2>
+
+                <p>
+                    Досліджуйте вибрані студійні альбоми Megadeth,
+                    використовуючи пошук, фільтрацію та сортування.
+                </p>
+
+                <div class="filters">
+
+                    <div class="field">
+
+                        <!-- 6. Text label -->
+
+                        <label for="album-search">
+                            Назва альбому
+                        </label>
+
+                        <!-- 3. Text input -->
+
+                        <input
+                            type="text"
+                            id="album-search"
+                            placeholder="Наприклад, Rust in Peace"
+                        >
+
+                        <div class="ui-description">
+                            <strong>03 / Text input.</strong>
+                            Поле для введення текстової інформації.
+                            Тут використовується для пошуку альбомів.
+                        </div>
+
+                        <div class="ui-description">
+                            <strong>06 / Text label.</strong>
+                            Текстовий підпис пояснює призначення
+                            відповідного поля введення.
+                        </div>
+
+                    </div>
+
+                    <div class="field">
+
+                        <label for="decade-filter">
+                            Період випуску
+                        </label>
+
+                        <!-- 9. Dropdown list -->
+
+                        <select id="decade-filter">
+
+                            <option value="all">
+                                Усі десятиліття
+                            </option>
+
+                            <option value="1980">1980-ті</option>
+                            <option value="1990">1990-ті</option>
+                            <option value="2000">2000-ті</option>
+                            <option value="2010">2010-ті</option>
+                            <option value="2020">2020-ті</option>
+
+                        </select>
+
+                        <div class="ui-description">
+                            <strong>09 / Dropdown list.</strong>
+                            Розкривний список дозволяє вибрати
+                            один із запропонованих варіантів.
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div id="result-count" class="result-count"></div>
+
+                <!-- 10. Data grid -->
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>№</th>
+
+                                <th>
+                                    <button
+                                        class="sort-button"
+                                        onclick="sortAlbums('title')"
+                                    >
+                                        Альбом ↕
+                                    </button>
+                                </th>
+
+                                <th>
+                                    <button
+                                        class="sort-button"
+                                        onclick="sortAlbums('year')"
+                                    >
+                                        Рік ↕
+                                    </button>
+                                </th>
+
+                                <th>Композиція</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="album-table"></tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="ui-description">
+                    <strong>10 / Data grid.</strong>
+                    Табличний компонент для структурованого
+                    відображення даних. Підтримує пошук,
+                    фільтрацію та сортування.
+                    Натисніть на заголовок «Альбом» або «Рік»,
+                    щоб змінити порядок записів.
+                </div>
+
+            </article>
+
+        </section>
+
+        <!-- РОЗДІЛ: ФАН-ЗОНА -->
+
+        <section id="fan-zone" class="tab-content">
+
+            <article class="panel">
+
+                <h2>Metalhead Fan Zone</h2>
+
+                <p>
+                    Сформуйте власний музичний профіль,
+                    обравши улюблений альбом та композиції гурту.
+                </p>
+
+                <form id="fan-form">
+
+                    <!-- 1. Radiobutton -->
+
+                    <fieldset>
+
+                        <legend>Улюблений альбом</legend>
+
+                        <label class="option">
+                            <input
+                                type="radio"
+                                name="favorite-album"
+                                value="Peace Sells... but Who's Buying?"
+                                required
+                            >
+                            Peace Sells... but Who's Buying?
+                        </label>
+
+                        <label class="option">
+                            <input
+                                type="radio"
+                                name="favorite-album"
+                                value="Rust in Peace"
+                            >
+                            Rust in Peace
+                        </label>
+
+                        <label class="option">
+                            <input
+                                type="radio"
+                                name="favorite-album"
+                                value="Countdown to Extinction"
+                            >
+                            Countdown to Extinction
+                        </label>
+
+                        <label class="option">
+                            <input
+                                type="radio"
+                                name="favorite-album"
+                                value="Youthanasia"
+                            >
+                            Youthanasia
+                        </label>
+
+                        <label class="option">
+                            <input
+                                type="radio"
+                                name="favorite-album"
+                                value="Dystopia"
+                            >
+                            Dystopia
+                        </label>
+
+                        <div class="ui-description">
+                            <strong>01 / Radiobutton.</strong>
+                            Дозволяє вибрати лише один варіант
+                            із групи взаємовиключних варіантів.
+                        </div>
+
+                    </fieldset>
+
+                    <!-- 2. Checkbox -->
+
+                    <fieldset>
+
+                        <legend>Улюблені композиції</legend>
+
+                        <label class="option">
+                            <input
+                                type="checkbox"
+                                name="favorite-song"
+                                value="Holy Wars... The Punishment Due"
+                            >
+                            Holy Wars... The Punishment Due
+                        </label>
+
+                        <label class="option">
+                            <input
+                                type="checkbox"
+                                name="favorite-song"
+                                value="Hangar 18"
+                            >
+                            Hangar 18
+                        </label>
+
+                        <label class="option">
+                            <input
+                                type="checkbox"
+                                name="favorite-song"
+                                value="Tornado of Souls"
+                            >
+                            Tornado of Souls
+                        </label>
+
+                        <label class="option">
+                            <input
+                                type="checkbox"
+                                name="favorite-song"
+                                value="Symphony of Destruction"
+                            >
+                            Symphony of Destruction
+                        </label>
+
+                        <label class="option">
+                            <input
+                                type="checkbox"
+                                name="favorite-song"
+                                value="A Tout le Monde"
+                            >
+                            A Tout le Monde
+                        </label>
+
+                        <div class="ui-description">
+                            <strong>02 / Checkbox.</strong>
+                            Дозволяє незалежно вибрати
+                            один, декілька або жодного варіанта.
+                        </div>
+
+                    </fieldset>
+
+                    <!-- 5. Button -->
+
+                    <button type="submit" class="action-button">
+                        Зберегти мій вибір
+                    </button>
+
+                    <div class="ui-description">
+                        <strong>05 / Button.</strong>
+                        Кнопка ініціює виконання певної дії.
+                        У цьому випадку зберігає музичні
+                        вподобання користувача.
+                    </div>
+
+                    <div id="save-result" role="status"></div>
+
+                </form>
+
+            </article>
+
+        </section>
+
+    </main>
+
+    <footer>
+
+        <strong>MEGADETH / THRASH METAL ARCHIVE</strong>
+
+        <p>
+            Неофіційний фан-сайт. Навчальний проєкт.
+        </p>
+
+        <p>
+            Лабораторна робота — UI Elements
+        </p>
+
+        <p>
+            Скалецький Назар • ІП-42 • 2026
+        </p>
+
+    </footer>
+
+    <script>
+
+        // Перемикання вкладок
+
+        function openTab(tabId, button) {
+
+            document.querySelectorAll('.tab-content')
+                .forEach(tab => {
+                    tab.classList.remove('active');
+                });
+
+            document.querySelectorAll('.tab-button')
+                .forEach(btn => {
+                    btn.classList.remove('active');
+                });
+
+            document.getElementById(tabId)
+                .classList.add('active');
+
+            button.classList.add('active');
+        }
+
+
+        // Масив вибраних альбомів Megadeth
+
+        const albums = [
+            {
+                title: "Killing Is My Business... and Business Is Good!",
+                year: 1985,
+                song: "Mechanix"
+            },
+            {
+                title: "Peace Sells... but Who's Buying?",
+                year: 1986,
+                song: "Peace Sells"
+            },
+            {
+                title: "So Far, So Good... So What!",
+                year: 1988,
+                song: "In My Darkest Hour"
+            },
+            {
+                title: "Rust in Peace",
+                year: 1990,
+                song: "Tornado of Souls"
+            },
+            {
+                title: "Countdown to Extinction",
+                year: 1992,
+                song: "Symphony of Destruction"
+            },
+            {
+                title: "Youthanasia",
+                year: 1994,
+                song: "A Tout le Monde"
+            },
+            {
+                title: "Cryptic Writings",
+                year: 1997,
+                song: "Trust"
+            },
+            {
+                title: "Risk",
+                year: 1999,
+                song: "Crush 'Em"
+            },
+            {
+                title: "The World Needs a Hero",
+                year: 2001,
+                song: "Dread and the Fugitive Mind"
+            },
+            {
+                title: "The System Has Failed",
+                year: 2004,
+                song: "Blackmail the Universe"
+            },
+            {
+                title: "United Abominations",
+                year: 2007,
+                song: "Washington Is Next!"
+            },
+            {
+                title: "Endgame",
+                year: 2009,
+                song: "Head Crusher"
+            },
+            {
+                title: "Thirteen",
+                year: 2011,
+                song: "Public Enemy No. 1"
+            },
+            {
+                title: "Super Collider",
+                year: 2013,
+                song: "Super Collider"
+            },
+            {
+                title: "Dystopia",
+                year: 2016,
+                song: "Dystopia"
+            },
+            {
+                title: "The Sick, the Dying... and the Dead!",
+                year: 2022,
+                song: "We'll Be Back"
+            }
+        ];
+
+
+        let sortField = "year";
+        let sortAscending = true;
+
+
+        // Відображення, пошук і фільтрація альбомів
+
+        function renderAlbums() {
+
+            const search = document
+                .getElementById('album-search')
+                .value.trim().toLowerCase();
+
+            const decade = document
+                .getElementById('decade-filter')
+                .value;
+
+            const table = document
+                .getElementById('album-table');
+
+
+            const filtered = albums.filter(album => {
+
+                const matchesSearch = album.title
+                    .toLowerCase()
+                    .includes(search);
+
+                const matchesDecade =
+                    decade === "all" ||
+                    Math.floor(album.year / 10) * 10 ===
+                    Number(decade);
+
+                return matchesSearch && matchesDecade;
+            });
+
+
+            filtered.sort((a, b) => {
+
+                let result;
+
+                if (sortField === "title") {
+                    result = a.title.localeCompare(b.title);
+                } else {
+                    result = a.year - b.year;
+                }
+
+                return sortAscending ? result : -result;
+            });
+
+
+            table.innerHTML = "";
+
+
+            filtered.forEach((album, index) => {
+
+                const row = table.insertRow();
+
+                row.insertCell().textContent = index + 1;
+
+                const titleCell = row.insertCell();
+                titleCell.textContent = album.title;
+                titleCell.className = "album-title";
+
+                const yearCell = row.insertCell();
+                yearCell.textContent = album.year;
+                yearCell.className = "album-year";
+
+                row.insertCell().textContent = album.song;
+            });
+
+
+            if (filtered.length === 0) {
+
+                const row = table.insertRow();
+                const cell = row.insertCell();
+
+                cell.colSpan = 4;
+                cell.textContent = "Альбомів не знайдено.";
+                cell.style.textAlign = "center";
+            }
+
+
+            document.getElementById('result-count')
+                .textContent =
+                    `Знайдено альбомів: ${filtered.length}`;
+        }
+
+
+        // Сортування таблиці
+
+        function sortAlbums(field) {
+
+            if (sortField === field) {
+                sortAscending = !sortAscending;
+            } else {
+                sortField = field;
+                sortAscending = true;
+            }
+
+            renderAlbums();
+        }
+
+
+        // Обробники пошуку та фільтрації
+
+        document.getElementById('album-search')
+            .addEventListener('input', renderAlbums);
+
+        document.getElementById('decade-filter')
+            .addEventListener('change', renderAlbums);
+
+
+        // Збереження музичних уподобань
+
+        document.getElementById('fan-form')
+            .addEventListener('submit', function(event) {
+
+                event.preventDefault();
+
+                const album = document.querySelector(
+                    'input[name="favorite-album"]:checked'
+                ).value;
+
+                const songs = Array.from(
+                    document.querySelectorAll(
+                        'input[name="favorite-song"]:checked'
+                    )
+                ).map(song => song.value);
+
+                const preferences = {
+                    album: album,
+                    songs: songs
+                };
+
+                let message = "Ваш вибір збережено!";
+
+                try {
+
+                    localStorage.setItem(
+                        'megadeth-fan-profile',
+                        JSON.stringify(preferences)
+                    );
+
+                } catch (error) {
+
+                    message =
+                        "Вибір прийнято, але браузер не дозволив " +
+                        "зберегти його після закриття сторінки.";
+                }
+
+                document.getElementById('save-result')
+                    .textContent =
+                        message + "\n\n" +
+                        "Улюблений альбом: " + album + "\n" +
+                        "Улюблені композиції: " +
+                        (songs.length
+                            ? songs.join(", ")
+                            : "Не вибрано");
+            });
+
+
+        // Відновлення збережених уподобань
+
+        function loadPreferences() {
+
+            try {
+
+                const saved = localStorage.getItem(
+                    'megadeth-fan-profile'
+                );
+
+                if (!saved) return;
+
+                const preferences = JSON.parse(saved);
+
+                document.querySelectorAll(
+                    'input[name="favorite-album"]'
+                ).forEach(input => {
+                    input.checked =
+                        input.value === preferences.album;
+                });
+
+                document.querySelectorAll(
+                    'input[name="favorite-song"]'
+                ).forEach(input => {
+                    input.checked =
+                        preferences.songs.includes(input.value);
+                });
+
+            } catch (error) {
+                console.warn(
+                    "Не вдалося відновити музичні вподобання."
+                );
+            }
+        }
+
+
+        // Початкове завантаження
+
+        renderAlbums();
+        loadPreferences();
+
+    </script>
+
+</body>
+</html>
